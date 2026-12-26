@@ -27,6 +27,12 @@ Stable (non-urgent) cases, statistics for November 2026. "Typical wait" is the m
 
 No voivodeship is the best for every specialist, so the dashboard lets the user choose one.
 
+## What surprised me
+
+The longest wait in the dashboard is 1,034 days, almost three years, for a rheumatologist in Opolskie. My first question was whether such a number could be trusted at all. I compared it with another field in the data: NFZ's own forecast for a new patient in that queue is 33 months, so the wait really is that long. At the same time, only one person left the queue that month, so the exact number depends on very few patients. That is why I kept these extreme values and used the median, which they barely change.
+
+What I would tell a patient: look beyond your own voivodeship before you join a queue.
+
 ## How it works
 
 ```mermaid
@@ -53,6 +59,7 @@ Najszybciej = CONCATENATEX(TOPN(1, VALUES(dashboard[region]), CALCULATE(MEDIAN(d
 ## Decisions about the data
 
 - **Median, not mean.** A few clinics have waits of several years, and they pull the mean up.
+- **Very long waits are kept.** Only 6 of the 9,521 stable queues have a wait of 900 days or more, and the NFZ forecast for all six is between 22 and 33 months. Without them the ophthalmology median in Wielkopolskie changes from 138 to 135 days, and in Łódzkie it stays at 41.
 - **Stable and urgent cases are never mixed.** NFZ lists every queue twice, once for each type.
 - **Empty queues are excluded** (nobody waiting). The main finding holds either way: the gap between Wielkopolskie and Łódzkie is 93 days with them and 97 without.
 - **A wait of 0 days usually means "no data".** In 102 of the 116 stable queues with a zero wait and people waiting, nobody left the queue that month. The clinic list hides these zeros. They stay in the medians, where their effect is small.
