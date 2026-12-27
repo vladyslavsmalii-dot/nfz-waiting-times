@@ -6,11 +6,11 @@ A Power BI dashboard that shows how long patients wait for ten types of speciali
 
 **The question:** how much time does a patient save by going to a neighbouring voivodeship?
 
-**One answer:** in Wielkopolskie the typical wait for an ophthalmologist is 138 days. In neighbouring Łódzkie it is 41 days, which is 97 days less.
+**One answer:** patients recently seen by an ophthalmologist in Wielkopolskie had typically waited 138 days. In neighbouring Łódzkie it was 41 days, which is 97 days less. The NFZ forecast for new patients points the same way: 143 days against 61.
 
 ## Results
 
-Stable (non-urgent) cases, statistics for November 2026. "Typical wait" is the median across queues.
+Stable (non-urgent) cases, statistics for November 2026. "Typical wait" is the median across queues of the actual average wait of recently seen patients, not a forecast.
 
 | Specialist | Typical wait, days | Queues with a wait over 90 days | Shortest wait | Longest wait |
 |---|---|---|---|---|
@@ -26,6 +26,23 @@ Stable (non-urgent) cases, statistics for November 2026. "Typical wait" is the m
 | ENT specialist | 33 | 19% | warmińsko-mazurskie (19) | podlaskie (84) |
 
 No voivodeship is the best for every specialist, so the dashboard lets the user choose one.
+
+## Actual wait or forecast?
+
+NFZ publishes two different measures, and they answer different questions:
+
+- **Actual average wait** (`average_days`): how long patients who were recently seen had waited. NFZ bases it on the last three months. The dashboard uses this one.
+- **Forecast** (`pcus`): how long a new patient can expect to wait, estimated by NFZ. The API returns it as rounded text, for example "4 mies. 2 tyg.", and it is missing for 239 of the 9,521 queues.
+
+I used the actual wait because it is a measured number in days. Then I checked whether the choice changes the answer (query 8 in `analysis.sql`). This check uses only the queues that have both values, so the actual waits differ slightly from the 138 and 41 days above:
+
+| Ophthalmologist | Actual wait, days | Forecast, days |
+|---|---|---|
+| Wielkopolskie | 140 | 143 |
+| Łódzkie | 44 | 61 |
+| **Difference** | **96** | **82** |
+
+The conclusion holds, although the forecast shows a smaller gain. For 7 of the 10 specialists the voivodeship with the shortest actual wait also has the shortest forecast, sometimes in a tie. For the other three (gastroenterologist, urologist, ENT specialist) it comes second by forecast.
 
 ## What surprised me
 
